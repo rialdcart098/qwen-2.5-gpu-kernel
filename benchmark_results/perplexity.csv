@@ -1,0 +1,2 @@
+Model,dtype,Group Size,Perplexity
+Qwen/Qwen2.5-0.5B,torch.float16,N/A,13.074835777282715
