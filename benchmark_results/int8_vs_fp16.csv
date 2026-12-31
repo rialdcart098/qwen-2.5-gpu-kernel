@@ -1,0 +1,13 @@
+out,in,provider,ms,gbps
+896,896,fp16_ms,0.0154,104.7
+896,896,torch_dequant_ms,0.0727,11.2
+896,896,triton_fused_ms,0.0205,39.9
+128,896,fp16_ms,0.0082,28.2
+128,896,torch_dequant_ms,0.0215,5.5
+128,896,triton_fused_ms,0.0092,12.8
+4864,896,fp16_ms,0.0399,218.3
+4864,896,torch_dequant_ms,0.3318,13.3
+4864,896,triton_fused_ms,0.0809,54.7
+896,4864,fp16_ms,0.0481,181.3
+896,4864,torch_dequant_ms,0.3379,13.1
+896,4864,triton_fused_ms,0.084,52.8

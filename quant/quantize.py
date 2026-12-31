@@ -24,20 +24,3 @@ def dequantize(x_quantized, scales):
 
     x_reshaped = x_quantized.view(x_quantized.shape[0], scales.shape[1], -1)
     return (x_reshaped.float() * scales.unsqueeze(2)).view_as(x_quantized).to(scales.dtype)
-
-def quantize_error(x, x_dequantized):
-    """
-    MSE of dequantized and original
-    """
-    return ((x - x_dequantized.float()) ** 2).mean()
-
-if __name__ == "__main__":
-    model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B", device_map="auto")
-    w = model.model.layers[0].mlp.up_proj.weight
-    del model
-
-    for gs in [32, 64, 128]:
-        w_quantized, scales = quantize(w, group_size=gs)
-        w_dequantized = dequantize(w_quantized, scales)
-        error = quantize_error(w, w_dequantized)
-        print(f"Group size: {gs}, Quantization error: {error.item()}")
